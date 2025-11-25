@@ -1,8 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import Navbar from "./components//Nav";
-import Header from "./components//Header";
-import Footer from "./components//Footer";
+import Navbar from "./components/Nav";
+import Footer from "./components/Footer";
 import ReportPage from "./pages/Report";
 import ClaimItemPage from "./pages/ClaimItem";
 import SettingsPage from "./pages/Settings";
@@ -12,6 +11,7 @@ import Register from "./pages/RegisterPage";
 import ChatBot from "./components/Chatbot";
 import PostsPage from "./pages/PostPage";
 import NotFoundPage from "./pages/NotFound";
+import HomePage from "./pages/HomePage";
 
 function App() {
   return (
@@ -21,7 +21,7 @@ function App() {
 
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<Header />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/report" element={<ReportPage />} />
             <Route path="/claim" element={<ClaimItemPage />} />
             <Route path="/settings" element={<SettingsPage />} />

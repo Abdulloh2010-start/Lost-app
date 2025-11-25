@@ -80,7 +80,7 @@ function Profile() {
   const providers = (user.providerData || []).map((p) => p.providerId);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-6">
+    <div className="min-h-screen mt-[50px] bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-6">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 .chatbot-wrapper {
   position: fixed;
   bottom: 2rem;
@@ -26,20 +25,6 @@
 .chatbot-toggle .hidden { opacity: 0; }
 .chatbot-toggle .visible { opacity: 1; }
 
-.chatbot-window {
-  position: fixed;
-  bottom: 6rem;
-  right: 2.25rem;
-  width: 420px;
-  max-width: 95vw;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
 .chatbot-header {
   background: #6D4FC2;
   color: #fff;
@@ -50,14 +35,6 @@
 .chatbot-header h2 { font-size: 1.125rem; font-weight: 600; }
 .close-btn { background: transparent; color: white; font-size: 1.5rem; border-radius: 50%; cursor: pointer; }
 
-.chatbot-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.25rem;
-  height: 460px;
-  overflow-y: auto;
-}
 .chatbot-body::-webkit-scrollbar { width: 6px; }
 .chatbot-body::-webkit-scrollbar-thumb { background: #DDD3F9; border-radius: 3px; }
 
@@ -81,8 +58,8 @@
   font-size: 0.875rem;
   border-radius: 0.5rem;
 }
-.message-bubble.model { background: #F6F2FF; border-radius: 0.5rem 0.5rem 0 0.5rem; }
-.message-bubble.user { background: #6D4FC2; color: white; border-radius: 0.5rem 0.5rem 0.5rem 0; }
+.message-bubble.model { background: #F6F2FF; border-radius: 0.5rem 0.5rem 0.5rem 0; }
+.message-bubble.user { background: #6D4FC2; color: white; border-radius: 0.5rem 0 0.5rem 0.5rem; }
 
 .chatbot-footer {
   position: absolute;
@@ -129,3 +106,37 @@
 }
 .chatbot-icon.big { width: 48px; height: 48px; padding: 0.5rem; }
 .chatbot-icon.small { width: 36px; height: 36px; padding: 0.375rem; }
+
+.chatbot-window {
+  position: fixed;
+  bottom: 6rem;
+  right: 2.25rem;
+  width: 420px;
+  max-width: 95vw;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 70vh;
+  min-height: 70vh;
+}
+
+.chatbot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  flex: 1;
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 800px) {
+    .chatbot-window{
+      max-height: 60vh;
+      min-height: 60vh;
+      max-width: 84vw;
+    }
+}

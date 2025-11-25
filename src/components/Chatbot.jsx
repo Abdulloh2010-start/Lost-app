@@ -38,20 +38,29 @@ const ChatBot = () => {
         prev.map(msg => (msg.temp ? { ...msg, text, isError, temp: false } : msg))
       );
     };
+
     try {
-      const response = await fetch(import.meta.env.VITE_API_URL, {
+      const apiUrl = import.meta.env.VITE_API_URL;
+      const apiKey = import.meta.env.VITE_API_KEY;
+
+      if (!apiUrl || !apiKey) throw new Error("API URL or API Key is not defined in .env");
+
+      const response = await fetch(apiUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
         body: JSON.stringify({
-          contents: history.map(({ role, text }) => ({
-            role,
-            parts: [{ text }]
-          }))
+          model: "gpt-4.1-mini",
+          input: history.map(({ role, text }) => `${role === "user" ? "User" : "Bot"}: ${text}`).join("\n")
         })
       });
+
       const data = await response.json();
       if (!response.ok) throw new Error(data.error?.message || "Something went wrong!");
-      const apiResponseText = data.candidates[0].content.parts[0].text.replace(/\*\*(.*?)\*\*/g, "$1").trim();
+
+      const apiResponseText = data.output_text || data.output?.[0]?.content?.[0]?.text || "No response";
       updateHistory(apiResponseText);
     } catch (error) {
       updateHistory(error.message, true);
@@ -80,7 +89,6 @@ const ChatBot = () => {
             </div>
             <button onClick={() => setShowChatbot(false)} className="material-symbols-rounded close-btn">keyboard_arrow_down</button>
           </div>
-
 
           <div ref={chatBodyRef} className="chatbot-body">
             <div className="chatbot-greeting">
