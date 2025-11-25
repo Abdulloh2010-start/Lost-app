@@ -1,18 +1,16 @@
 import React, { useState } from "react";
 
 const ReportItem = () => {
-  const [type, setType] = useState("lost"); // lost | found
+  const [type, setType] = useState("lost"); 
 
   return (
     <div className="flex justify-center py-12 px-4 bg-gray-50 min-h-screen mt-[50px]">
       <div className="bg-white rounded-xl shadow-md p-8 w-full max-w-2xl">
-        {/* Заголовок */}
         <h2 className="text-2xl font-bold text-gray-900 mb-2">Report an Item</h2>
         <p className="text-gray-500 mb-6">
           Please provide as much detail as possible to help with identification.
         </p>
 
-        {/* Переключатель Lost / Found */}
         <div className="flex mb-6">
           <button
             onClick={() => setType("lost")}
@@ -36,9 +34,7 @@ const ReportItem = () => {
           </button>
         </div>
 
-        {/* Форма */}
         <form className="space-y-5">
-          {/* Item Name */}
           <div>
             <label className="block text-gray-700 font-medium mb-1">
               Item Name*
@@ -51,7 +47,6 @@ const ReportItem = () => {
             />
           </div>
 
-          {/* Category */}
           <div>
             <label className="block text-gray-700 font-medium mb-1">
               Category*
@@ -68,7 +63,6 @@ const ReportItem = () => {
             </select>
           </div>
 
-          {/* Location & Date */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-gray-700 font-medium mb-1">
@@ -93,7 +87,6 @@ const ReportItem = () => {
             </div>
           </div>
 
-          {/* Description */}
           <div>
             <label className="block text-gray-700 font-medium mb-1">
               Description*
@@ -105,7 +98,6 @@ const ReportItem = () => {
             ></textarea>
           </div>
 
-          {/* Contact Information */}
           <div>
             <label className="block text-gray-700 font-medium mb-1">
               Contact Information*
@@ -118,7 +110,6 @@ const ReportItem = () => {
             />
           </div>
 
-          {/* Buttons */}
           <div className="flex justify-end space-x-4">
             <button
               type="button"

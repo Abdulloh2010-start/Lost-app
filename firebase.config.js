@@ -5,13 +5,13 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBEsmsRezjzAOF6O-EsNiwRmN7JNasiojg",
-  authDomain: "telegram-504ae.firebaseapp.com",
-  projectId: "telegram-504ae",
-  storageBucket: "telegram-504ae.appspot.com",
-  messagingSenderId: "239392068847",
-  appId: "1:239392068847:web:e8ad4f8a4ef5ead26c771a",
-  measurementId: "G-R9C8WRHHK8"
+  apiKey: "AIzaSyDRwvcICGLkWc9QaDR1DFwUwoUYh0l0yA8",
+  authDomain: "lost-items-77289.firebaseapp.com",
+  projectId: "lost-items-77289",
+  storageBucket: "lost-items-77289.firebasestorage.app",
+  messagingSenderId: "877407388688",
+  appId: "1:877407388688:web:01de8e3d80ff46b34af695",
+  measurementId: "G-D167702H0F"
 };
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
